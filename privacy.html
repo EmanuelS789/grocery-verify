@@ -49,7 +49,7 @@
 <body>
 <main>
   <h1>GroceryScouter Privacy Policy</h1>
-  <p class="updated">Last updated: November 6, 2026</p>
+  <p class="updated">Last updated: November 21, 2026</p>
 
   <h2>1. Introduction</h2>
   <p>GroceryScouter (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is a community-sourced grocery price comparison app. This Privacy Policy explains what information we collect, how we use it, what we may do with anonymized price data, and your rights. By using GroceryScouter you agree to this policy.</p>
@@ -70,7 +70,7 @@
   </ul>
   <p>Price tag photos:</p>
   <ul>
-    <li>When you scan a price tag, the photo is transmitted to our processing service so the price can be read off the tag. The photo is not retained &mdash; neither by us nor, under the paid Gemini API tier we use, by Google for product improvement. We do not store scan images, and there is no option to contribute them. Only the extracted text &mdash; item name, brand, price, size &mdash; is saved.</li>
+    <li>When you scan a price tag, the photo is transmitted to our processing service so the price can be read off the tag. We do not store scan images, and there is no option to contribute them. The AI provider that reads the tag may keep the photo for a limited period, solely to detect misuse of its service; how long is shown on the list of providers (section 5). Only the extracted text &mdash; item name, brand, price, size &mdash; is saved.</li>
   </ul>
 
   <h2>3. How We Use Your Information</h2>
@@ -91,19 +91,18 @@
   <p>We do not sell your personal information. We do not sell shopping list contents, search history, scan frequency, or any data that could identify you individually.</p>
 
   <h2>5. Information We Share With Service Providers</h2>
-  <p>We share data only with providers necessary to operate the app:</p>
+  <p>We share data only with service providers necessary to operate the app. They are described here by category: what each kind of provider does and what it receives. The name of each provider in use today, a link to its privacy terms and its retention detail are in <a href="providers.html">the current list of providers</a>.</p>
   <ul>
-    <li>Supabase: database and authentication (USA)</li>
-    <li>Google (Gemini): processes price tag images at the moment of a scan to extract price data. Images are sent through our own server proxy &mdash; never directly from your device &mdash; and are not used to identify you. We use the paid Gemini API tier, under which Google does not retain the image or use it to improve their products; the image exists only for the moment it takes to read the price. The text of a store or item name you submit &mdash; the name, brand or address, never your account identity &mdash; may also be sent to Gemini through the same proxy for an automated safety check at the moment you save it; no image is involved, and under the paid tier it is not used to train or improve Google's models.</li>
-    <li>Open Food Facts: when you scan a product barcode, we send the barcode number only to look up product information. No account identity is attached. Product names, brands, categories and sizes that Open Food Facts returns are stored in our shared item database and shown to other users. That data is used under the Open Database License (ODbL); our corrections to it are published under the same licence on our data page.</li>
-    <li>Google AdMob: serves ads to free-tier users only</li>
-    <li>RevenueCat: manages subscription purchases and entitlements</li>
-    <li>Sentry: crash reporting and error monitoring</li>
-    <li>PostHog: aggregate usage analytics (active &mdash; tracks aggregate usage only, no personal information)</li>
-    <li>Geoapify: the nearby-stores map draws its map images from Geoapify&rsquo;s tile servers (the map data itself comes from OpenStreetMap). Your device requests those images directly, so Geoapify receives your IP address and the map area you are viewing &mdash; which is roughly where you are. This happens only while the map is on screen.</li>
-    <li>Expo (push notifications): if you enable price alerts, your device registers with Expo&rsquo;s push notification service, which issues a push token identifying your device installation. Expo holds that token and relays our alert messages to your device.</li>
-    <li>GitHub (GitHub Pages): our email verification and password reset links point to a page we host on GitHub Pages (emanuels789.github.io). When you tap one of those links, your browser contacts GitHub, which receives your IP address and the page you requested.</li>
-    <li>Google Firebase Cloud Messaging: delivers push notifications on Android. Firebase assigns your installation an identifier used to route messages; Google processes it on our behalf.</li>
+    <li>Hosting and database: our database and sign-in (authentication) provider stores your account and the information you give us (section 2). Hosted in the USA.</li>
+    <li>AI image and text processing: when you scan a price tag, the photo is sent to an AI provider at the moment of the scan to read the price off the tag. Photos are sent through our own server &mdash; never directly from your device &mdash; and are not used to identify you. The text of a store or item name you submit &mdash; the name, brand or address, never your account identity &mdash; may also be sent to an AI provider through our server for an automated safety check at the moment you save it; no image is involved. AI providers are contractually barred from using these photos or names to improve their products or to train their models, apart from the systems a provider uses solely to detect misuse of its service. A provider may keep them for a limited period for that misuse detection; how long is on the list of providers.</li>
+    <li>Product data lookup: when you scan a product barcode, we send the barcode number only to Open Food Facts, an open product database, to look up product information. No account identity is attached. Product names, brands, categories and sizes that Open Food Facts returns are stored in our shared item database and shown to other users. That data is used under the Open Database License (ODbL); our corrections to it are published under the same licence on our data page.</li>
+    <li>Error monitoring: receives crash reports and error data &mdash; device type, OS version and stack traces &mdash; after the removals described in section 2.</li>
+    <li>Analytics: aggregate usage analytics (active &mdash; tracks aggregate usage only, no personal information).</li>
+    <li>Advertising: serves ads to free-tier users only. To serve and measure ads it receives your device&rsquo;s advertising identifier, where your device provides one.</li>
+    <li>Subscriptions: manages subscription purchases and entitlements. It receives your account identifier and your purchase records; payment details are handled by the app store, never by us.</li>
+    <li>Map tiles: the nearby-stores map draws its map images from a map tile provider&rsquo;s servers (the map data itself comes from OpenStreetMap). Your device requests those images directly, so the tile provider receives your IP address and the map area you are viewing &mdash; which is roughly where you are. This happens only while the map is on screen.</li>
+    <li>Push delivery: if you enable price alerts, your device registers with a push notification service, which issues a push token identifying your device installation. The service holds that token and relays our alert messages to your device. On Android, delivery also runs through the platform&rsquo;s messaging service, which assigns your installation an identifier used to route messages and processes it on our behalf.</li>
+    <li>Link hosting: our email verification and password reset links point to a page we host with a web hosting provider, and our public pages &mdash; this policy&rsquo;s web copy and the list of providers &mdash; are hosted the same way. When you open one of them, your browser contacts that provider, which receives your IP address and the page you requested.</li>
   </ul>
   <p>All providers are bound by their own privacy policies and applicable law.</p>
 
@@ -124,7 +123,7 @@
     <li>Account and profile data: retained until you delete your account</li>
     <li>Price scan data: retained indefinitely in anonymized form after deletion</li>
     <li>Consent log: retained for legal compliance</li>
-    <li>Scan images: never stored &mdash; the photo is discarded once the price has been read from it</li>
+    <li>Scan images: never stored by us. The AI provider that reads the tag may keep the photo for a limited period to detect misuse, as shown on the list of providers (section 5)</li>
     <li>Crash reports: per Sentry&rsquo;s standard retention policy</li>
   </ul>
 

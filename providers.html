@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+  PURPOSE: The current list of GroceryScouter's service providers — one row
+           per provider in use in the production app today: its name, its
+           category (the Privacy Policy section 5 wording), what it receives,
+           a link to its privacy terms and the date it was added. Also holds
+           the AI retention detail that section 5 points here for.
+  WHY:     Privacy Policy section 5 describes providers BY CATEGORY (Eman,
+           2026-11-21) and links to this page for the names, so a provider
+           change is one edit here instead of a policy edit in three places.
+           The rule that makes that safe is printed on the page: this list is
+           updated BEFORE a new provider receives data from the
+           published app
+           (docs/legal-drafts/ROLLOUT_ADD_PROVIDER.md is the checklist).
+  HOSTING: Mirror of the page served from the separate `grocery-verify`
+           repo (GitHub Pages). Eman publishes it in the SAME push as
+           privacy.html. Standalone, no JavaScript, same stylesheet as
+           privacy.html plus the table rules.
+  RULE:    List only what is true of PRODUCTION on the "Last updated" date.
+           A provider used only in development is not listed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroceryScouter Service Providers</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #F7F3EA;
+    color: #241f18;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-text-size-adjust: 100%;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0 0 4px;
+    border-bottom: 2px solid #241f18;
+    padding-bottom: 12px;
+  }
+  .updated {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    color: #5C574E;
+    margin: 12px 0 32px;
+  }
+  h2 {
+    font-size: 19px;
+    margin: 36px 0 8px;
+    border-top: 1px solid #e6ddcb;
+    padding-top: 20px;
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: #241f18; }
+  /* The provider rows. Wide screens: a table. Narrow screens: each row
+     becomes a labelled block, so nothing scrolls sideways on a phone. */
+  table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 15px; line-height: 1.45; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid #e6ddcb; }
+  th { font-size: 13px; font-family: 'Courier New', Courier, monospace; color: #5C574E; font-weight: normal; border-bottom: 2px solid #241f18; }
+  td.name { font-weight: bold; }
+  td.date { font-family: 'Courier New', Courier, monospace; font-size: 13px; white-space: nowrap; }
+  @media (max-width: 640px) {
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tr { border-bottom: 1px solid #e6ddcb; padding: 12px 0; }
+    td { border-bottom: none; padding: 2px 0; }
+    td::before {
+      content: attr(data-label) ": ";
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #5C574E;
+      font-weight: normal;
+    }
+    td.name::before { content: ""; }
+    td.name { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>GroceryScouter Service Providers</h1>
+  <p class="updated">Last updated: November 21, 2026</p>
+
+  <p>This is the current list of the service providers described by category in section 5 of our <a href="privacy.html">Privacy Policy</a>: who each one is, what it receives, and where to read its own privacy terms.</p>
+  <p>We update this page before a new provider receives data from the published app.</p>
+
+  <h2>Providers in use today</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Provider</th>
+        <th>Category</th>
+        <th>What it receives</th>
+        <th>Privacy terms</th>
+        <th>Date added</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name" data-label="Provider">Supabase</td>
+        <td data-label="Category">Hosting and database</td>
+        <td data-label="What it receives">Your account (email address, display name) and the information you give us: price scans, shopping lists, price alerts, memberships and saved stores. It also handles sign-in. Hosted in the USA.</td>
+        <td data-label="Privacy terms"><a href="https://supabase.com/privacy">supabase.com/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Google (Gemini API)</td>
+        <td data-label="Category">AI image and text processing</td>
+        <td data-label="What it receives">The price tag photo at the moment of a scan, and the text of a store or item name you submit (name, brand or address) for an automated safety check. Both are sent through our own server, never directly from your device, with no account identity attached.</td>
+        <td data-label="Privacy terms"><a href="https://aistudio.google.com/docs/terms">Gemini API Additional Terms of Service</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Open Food Facts</td>
+        <td data-label="Category">Product data lookup</td>
+        <td data-label="What it receives">The barcode number only, sent through our own server when you scan a product barcode. No account identity is attached.</td>
+        <td data-label="Privacy terms"><a href="https://world.openfoodfacts.org/privacy">world.openfoodfacts.org/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Sentry</td>
+        <td data-label="Category">Error monitoring</td>
+        <td data-label="What it receives">Crash reports and error data: device type, OS version and stack traces, after the removals described in section 2 of the Privacy Policy.</td>
+        <td data-label="Privacy terms"><a href="https://sentry.io/privacy/">sentry.io/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">PostHog</td>
+        <td data-label="Category">Analytics</td>
+        <td data-label="What it receives">Aggregate usage events only. No personal information.</td>
+        <td data-label="Privacy terms"><a href="https://posthog.com/privacy">posthog.com/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Google AdMob</td>
+        <td data-label="Category">Advertising</td>
+        <td data-label="What it receives">Your device&rsquo;s advertising identifier, where your device provides one, to serve and measure ads. Free-tier users only.</td>
+        <td data-label="Privacy terms"><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">RevenueCat</td>
+        <td data-label="Category">Subscriptions</td>
+        <td data-label="What it receives">Your account identifier and your subscription purchase records. Payment details are handled by the app store, never by us.</td>
+        <td data-label="Privacy terms"><a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Geoapify</td>
+        <td data-label="Category">Map tiles</td>
+        <td data-label="What it receives">Your IP address and the map area you are viewing, requested directly by your device while the nearby-stores map is on screen. The map data itself comes from OpenStreetMap.</td>
+        <td data-label="Privacy terms"><a href="https://www.geoapify.com/privacy-policy/">geoapify.com/privacy-policy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Expo (push notifications)</td>
+        <td data-label="Category">Push delivery</td>
+        <td data-label="What it receives">A push token identifying your device installation, if you enable price alerts, and the alert messages it relays to your device.</td>
+        <td data-label="Privacy terms"><a href="https://expo.dev/privacy">expo.dev/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Google Firebase Cloud Messaging</td>
+        <td data-label="Category">Push delivery</td>
+        <td data-label="What it receives">An installation identifier used to route push notifications on Android. Google processes it on our behalf.</td>
+        <td data-label="Privacy terms"><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">GitHub (GitHub Pages)</td>
+        <td data-label="Category">Link hosting</td>
+        <td data-label="What it receives">Your IP address and the page you requested, when you open one of our pages on emanuels789.github.io: the email verification and password reset pages, the Privacy Policy&rsquo;s web copy, and this list.</td>
+        <td data-label="Privacy terms"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a></td>
+        <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>* The date this list was first published. These providers were already in use on that date and were named in the Privacy Policy before it. A provider added later carries the date it was added here.</p>
+
+  <h2>AI providers: training and retention</h2>
+  <ul>
+    <li>Google (Gemini API): we use the paid Gemini API tier. Google keeps what we send it &mdash; the scan photo, or the name text &mdash; and what it returns for a limited period: 55 days, under its published <a href="https://aistudio.google.com/docs/usage-policies">abuse monitoring policy</a>. It keeps them solely to detect and prevent misuse of its service and to meet legal requirements, and during that period authorized Google employees can review them. Under the paid tier Google does not use them to improve its products, and does not use them to train AI models other than the ones it uses to enforce that policy.</li>
+  </ul>
+  <p>We do not store scan photos ourselves. Only the text read from the tag is saved.</p>
+  <p>Each provider&rsquo;s holding period above is the one it publishes; if a provider changes it, we update this page.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about a provider:<br>
+  <a href="mailto:groceryscoutersupport@gmail.com">groceryscoutersupport@gmail.com</a></p>
+</main>
+</body>
+</html>
