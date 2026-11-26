@@ -91,7 +91,7 @@
 <body>
 <main>
   <h1>GroceryScouter Service Providers</h1>
-  <p class="updated">Last updated: November 21, 2026</p>
+  <p class="updated">Last updated: November 25, 2026</p>
 
   <p>This is the current list of the service providers described by category in section 5 of our <a href="privacy.html">Privacy Policy</a>: who each one is, what it receives, and where to read its own privacy terms.</p>
   <p>We update this page before a new provider receives data from the published app.</p>
@@ -121,6 +121,13 @@
         <td data-label="What it receives">The price tag photo at the moment of a scan, and the text of a store or item name you submit (name, brand or address) for an automated safety check. Both are sent through our own server, never directly from your device, with no account identity attached.</td>
         <td data-label="Privacy terms"><a href="https://aistudio.google.com/docs/terms">Gemini API Additional Terms of Service</a></td>
         <td class="date" data-label="Date added">Nov 21, 2026*</td>
+      </tr>
+      <tr>
+        <td class="name" data-label="Provider">Anthropic (Claude API)</td>
+        <td data-label="Category">AI image and text processing</td>
+        <td data-label="What it receives">The price tag photo at the moment of a scan, sent through our own server, never directly from your device, with no account identity attached. Kept by Anthropic for up to 30 days; flagged content up to 2 years.</td>
+        <td data-label="Privacy terms"><a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a></td>
+        <td class="date" data-label="Date added">Nov 25, 2026</td>
       </tr>
       <tr>
         <td class="name" data-label="Provider">Open Food Facts</td>
@@ -192,6 +199,7 @@
   <h2>AI providers: training and retention</h2>
   <ul>
     <li>Google (Gemini API): we use the paid Gemini API tier. Google keeps what we send it &mdash; the scan photo, or the name text &mdash; and what it returns for a limited period: 55 days, under its published <a href="https://aistudio.google.com/docs/usage-policies">abuse monitoring policy</a>. It keeps them solely to detect and prevent misuse of its service and to meet legal requirements, and during that period authorized Google employees can review them. Under the paid tier Google does not use them to improve its products, and does not use them to train AI models other than the ones it uses to enforce that policy.</li>
+    <li>Anthropic (Claude API): Anthropic keeps what we send it &mdash; the scan photo &mdash; and what it returns for a limited period. Under its published <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">retention policy</a> it deletes them within 30 days, unless it needs to keep them longer to enforce its usage policy or to comply with the law; content its automated safety systems flag as violating that usage policy may be kept for up to 2 years. Its policy states no narrower purpose for the 30 days. Under its commercial terms Anthropic may not train its models on them.</li>
   </ul>
   <p>We do not store scan photos ourselves. Only the text read from the tag is saved.</p>
   <p>Each provider&rsquo;s holding period above is the one it publishes; if a provider changes it, we update this page.</p>
