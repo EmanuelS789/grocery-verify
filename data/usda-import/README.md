@@ -1,6 +1,6 @@
 # USDA FoodData Central import — cleaning scripts
 
-These are the scripts GroceryScouter uses to build its local copy of USDA
+These are the scripts MarketPearity uses to build its local copy of USDA
 FoodData Central's **Branded Foods** product-identity data (the Global Branded
 Food Products Database) — the table `ref_products_usda`, read after the Open
 Food Facts table and before any live lookup. The data is in the public domain

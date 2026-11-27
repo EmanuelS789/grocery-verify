@@ -1,6 +1,6 @@
 # Open Food Facts import — cleaning scripts
 
-These are the scripts GroceryScouter uses to build its local copy of Open Food
+These are the scripts MarketPearity uses to build its local copy of Open Food
 Facts product-identity data (`ref_products_off`). The data is licensed under
 the [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/);
 the app's public notice is <https://emanuels789.github.io/grocery-verify/data.html>.
